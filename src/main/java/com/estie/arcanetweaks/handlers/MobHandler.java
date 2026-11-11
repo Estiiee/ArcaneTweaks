@@ -2,13 +2,27 @@ package com.estie.arcanetweaks.handlers;
 
 import cn.leolezury.eternalstarlight.common.data.ESDimensions;
 import com.estie.arcanecontent.init.ArcaneDamageSources;
+import com.estie.arcanetweaks.mobs.OccasionalWizardGoal;
+import com.estie.arcanetweaks.util.MajruszsUtils;
+import com.gametechbc.traveloptics.spells.holy.NullflareSpell;
+import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Draugar.Royal_Draugr_Entity;
 import com.github.L_Ender.cataclysm.world.data.CMWorldData;
 import com.estie.arcanetweaks.ArcaneTweaks;
 import com.estie.arcanetweaks.Config;
+import com.majruszsdifficulty.gamestage.GameStage;
 import insane96mcp.enhancedai.modules.mobs.Leaders;
+import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.api.entity.IOminousEntity;
+import io.redspace.ironsspellbooks.entity.mobs.goals.WizardAttackGoal;
 import io.redspace.ironsspellbooks.entity.mobs.keeper.KeeperEntity;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import io.redspace.ironsspellbooks.spells.blood.BloodStepSpell;
+import io.redspace.ironsspellbooks.spells.evocation.ArrowVolleySpell;
+import io.redspace.ironsspellbooks.spells.evocation.GustSpell;
+import io.redspace.ironsspellbooks.spells.evocation.ShieldSpell;
+import io.redspace.ironsspellbooks.spells.ice.FrostStepSpell;
+import io.redspace.ironsspellbooks.spells.ice.IceBlockSpell;
+import io.redspace.ironsspellbooks.spells.ice.IceSpikesSpell;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +35,8 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Illusioner;
+import net.minecraft.world.entity.monster.Witch;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -213,6 +229,46 @@ public class MobHandler {
                 
                 monster.setTempered(true);
             }
+        }
+    }
+    
+    //add spellcasting ability to certain mobs at the right gamestage
+    @SubscribeEvent
+    public static void onEntityJoin4(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+       // if (!MajruszsUtils.isLoaded()) return;
+        Entity entity = event.getEntity();
+        
+        if (entity instanceof Royal_Draugr_Entity draugr) {
+            draugr.goalSelector.addGoal(0, new OccasionalWizardGoal((IMagicEntity) draugr, 40, 200)
+                    .setSpells(List.of(new IceSpikesSpell()),
+                            List.of(new IceBlockSpell()),
+                            List.of(new NullflareSpell()),
+                            List.of()
+                    )
+            );
+        }
+        
+        //if (MajruszsUtils.getGameStage(null).getId().equals(GameStage.NORMAL_ID)) return;
+        
+        if (entity instanceof Illusioner illusioner) {
+            illusioner.goalSelector.addGoal(0, new OccasionalWizardGoal((IMagicEntity) illusioner, 25, 100)
+                    .setSpells(List.of(new ArrowVolleySpell()),
+                            List.of(new ShieldSpell()),
+                            List.of(new BloodStepSpell()),
+                            List.of(new GustSpell())
+                    )
+            );
+        }
+        
+        else if (entity instanceof Witch witch) {
+            witch.goalSelector.addGoal(0, new OccasionalWizardGoal((IMagicEntity) witch, 25, 100)
+                    .setSpells(List.of(new ArrowVolleySpell()),
+                            List.of(new ShieldSpell()),
+                            List.of(new BloodStepSpell()),
+                            List.of(new GustSpell())
+                    )
+            );
         }
     }
     

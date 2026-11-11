@@ -6,6 +6,7 @@ import com.estie.arcanecontent.init.ArcaneBiomes;
 import com.estie.arcanecontent.world.district.ClimateReplacementManager;
 import com.estie.arcanetweaks.bossbehavior.BossBehaviorRegistry;
 import com.estie.arcanetweaks.client.renderer.dimensioneffects.EndSkyboxEffects;
+import com.estie.arcanetweaks.command.ArcaneClientCommands;
 import com.estie.arcanetweaks.compat.alexscaves.BiomeConfigLoader;
 import com.estie.arcanetweaks.compat.darkerdepths.BiomeFogConfigLoader;
 import com.estie.arcanetweaks.compat.goety.ritualtype.AdeptNetherCustomRitualType;
@@ -35,6 +36,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.RegisterEvent;
 import org.betterx.betterend.client.render.BetterEndSkyEffect;
 import org.slf4j.Logger;
@@ -51,7 +53,8 @@ public class ArcaneTweaks {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::onRegister);
         forgeEventBus.addListener(this::reloadListener);
-        
+       
+        if (FMLEnvironment.dist == Dist.CLIENT) ArcaneClientCommands.register(forgeEventBus);
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, MODID + "/arcanetweaks.toml");
     }
     

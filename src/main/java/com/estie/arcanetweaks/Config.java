@@ -67,7 +67,6 @@ public final class Config {
     private static final ForgeConfigSpec.ConfigValue<String> ENCHANTMENT_SECONDARY_COST_RANGE;
     private static final ForgeConfigSpec.ConfigValue<String> ENCHANTMENT_SECONDARY_COST_ITEM;
     private static final ForgeConfigSpec.ConfigValue<String> TRADING_COST_ITEM;
-    private static final ForgeConfigSpec.ConfigValue<String> STARLIGHT_PORTAL_ITEM;
     private static final ForgeConfigSpec.ConfigValue<String> EXPERIMENTAL_IMPACT_SHADOWS;
     private static final ForgeConfigSpec.ConfigValue<String> EXPERIMENTAL_IMPACT_TONES;
     
@@ -495,8 +494,6 @@ public final class Config {
         
         SOUL_FRACTURE_STRENGTH = BUILDER.comment("Maximum health reduction per level of the Soul Fracture effect (1.0 = 100%)").defineInRange("soulFractureStrength", 0.02D, 0.0D, 1.0D);
         
-        STARLIGHT_PORTAL_ITEM = BUILDER.comment("Item used to activate the portal leading to the Starlight dimensionn").define("starlightPortalItem", "minecraft:enchanted_golden_apple");
-        
         EXPERIMENTAL_IMPACT_SHADOWS = BUILDER
                 .comment("Impact frame shadow colors: exactly 3, comma separated. Hex (#RRGGBB) or decimal.")
                 .define("impactFrameShadows", "#0A0200, #1E0601, #3D0A01");
@@ -540,7 +537,6 @@ public final class Config {
     public static ResourceKey<Biome> apostleSuperbossBiome;
     public static ResourceLocation enchantmentSecondaryCostItem;
     public static ResourceLocation tradingCostItem;
-    public static ResourceLocation starlightPortalItem;
     public static Range enchantmentSecondaryCost;
     public static TagKey<Biome> ritualEndBiome;
     public static TagKey<Biome> ritualAdeptNetherBiome;
@@ -643,7 +639,6 @@ public final class Config {
         gamestageSkillCapMaster = Math.max(gamestageSkillCapExpert, GAMESTAGE_SKILL_CAP_MASTER.get());
         narratorKeybind = NARRATOR_KEYBIND.get();
         soulFractureStrength = SOUL_FRACTURE_STRENGTH.get();
-        starlightPortalItem = new ResourceLocation(STARLIGHT_PORTAL_ITEM.get());
         shieldBashProperties = parseShieldBashProperties();
         mobKillHealAmount = MOB_KILL_HEAL_AMOUNT.get();
         dismountBiomesSet = new HashSet<>(DISMOUNT_BIOMES.get());
