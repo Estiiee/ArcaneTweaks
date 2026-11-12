@@ -7,6 +7,9 @@
   "mixins": [
     "alexscaves.ACBiomeRegistryMixin",
     "alexscaves.ACWorldDataMixin",
+    "alexscaves.AreaEffectCloudMixin",
+    "alexscaves.BrainiacEntityMixin",
+    "alexscaves.GammaroachEntityMixin",
     "alexscaves.NuclearExplosionEntityMixin",
     "attributeslib.AttributeEventsMixin",
     "bclib.UnderwaterPlantBlockMixin",

@@ -236,7 +236,7 @@ public class MobHandler {
     @SubscribeEvent
     public static void onEntityJoin4(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
-       // if (!MajruszsUtils.isLoaded()) return;
+        if (!MajruszsUtils.isLoaded()) return;
         Entity entity = event.getEntity();
         
         if (entity instanceof Royal_Draugr_Entity draugr) {
@@ -249,7 +249,7 @@ public class MobHandler {
             );
         }
         
-        //if (MajruszsUtils.getGameStage(null).getId().equals(GameStage.NORMAL_ID)) return;
+        if (MajruszsUtils.getGameStage(null).getId().equals(GameStage.NORMAL_ID)) return;
         
         if (entity instanceof Illusioner illusioner) {
             illusioner.goalSelector.addGoal(0, new OccasionalWizardGoal((IMagicEntity) illusioner, 25, 100)
