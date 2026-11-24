@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.lostcities;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import mcjty.lostcities.worldgen.lost.BuildingInfo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;

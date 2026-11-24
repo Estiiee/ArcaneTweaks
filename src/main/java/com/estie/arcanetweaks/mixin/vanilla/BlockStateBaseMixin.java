@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;

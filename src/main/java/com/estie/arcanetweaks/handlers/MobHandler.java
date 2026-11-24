@@ -2,25 +2,25 @@ package com.estie.arcanetweaks.handlers;
 
 import cn.leolezury.eternalstarlight.common.data.ESDimensions;
 import com.estie.arcanecontent.init.ArcaneDamageSources;
+import com.estie.arcanetweaks.config.SaintsDragonVariantConfigLoader;
 import com.estie.arcanetweaks.mobs.OccasionalWizardGoal;
 import com.estie.arcanetweaks.util.MajruszsUtils;
 import com.gametechbc.traveloptics.spells.holy.NullflareSpell;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Draugar.Royal_Draugr_Entity;
 import com.github.L_Ender.cataclysm.world.data.CMWorldData;
 import com.estie.arcanetweaks.ArcaneTweaks;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
+import com.leon.saintsdragons.server.entity.base.DragonEntity;
 import com.majruszsdifficulty.gamestage.GameStage;
 import insane96mcp.enhancedai.modules.mobs.Leaders;
 import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.api.entity.IOminousEntity;
-import io.redspace.ironsspellbooks.entity.mobs.goals.WizardAttackGoal;
 import io.redspace.ironsspellbooks.entity.mobs.keeper.KeeperEntity;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.spells.blood.BloodStepSpell;
 import io.redspace.ironsspellbooks.spells.evocation.ArrowVolleySpell;
 import io.redspace.ironsspellbooks.spells.evocation.GustSpell;
 import io.redspace.ironsspellbooks.spells.evocation.ShieldSpell;
-import io.redspace.ironsspellbooks.spells.ice.FrostStepSpell;
 import io.redspace.ironsspellbooks.spells.ice.IceBlockSpell;
 import io.redspace.ironsspellbooks.spells.ice.IceSpikesSpell;
 import net.minecraft.core.BlockPos;
@@ -270,6 +270,57 @@ public class MobHandler {
                     )
             );
         }
+    }
+    
+    //apply saint's dragons variants based on biome
+    private static final ResourceLocation DEFAULT_DERG = new ResourceLocation("saintsdragons:default");
+    @SubscribeEvent
+    public static void onEntityJoin5(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+        if (!ModList.get().isLoaded("saintsdragons")) return;
+        if (event.loadedFromDisk()) return;
+        if (!(event.getEntity() instanceof DragonEntity dragon)) return;
+        
+        Level level = dragon.level();
+        Holder<Biome> biome = level.getBiome(dragon.blockPosition());
+        
+        SaintsDragonVariantConfigLoader.DragonVariantConfig entry = SaintsDragonVariantConfigLoader.getConfig().get(ForgeRegistries.ENTITY_TYPES.getKey(dragon.getType()));
+        if (entry == null || entry.candidates().isEmpty()) {
+            dragon.setTextureVariantId(DEFAULT_DERG);
+            return;
+        }
+        
+        if (entry.isTag()) {
+            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, entry.biomeId());
+            if (biome.is(biomeTag)) {
+                dragon.setTextureVariantId(getDragonVariant(entry.candidates(), dragon));
+                return;
+            }
+        }
+        
+        else if (biome.is(entry.biomeId())) {
+            dragon.setTextureVariantId(getDragonVariant(entry.candidates(), dragon));
+            return;
+        }
+        
+        dragon.setTextureVariantId(DEFAULT_DERG);
+    }
+    
+    private static ResourceLocation getDragonVariant(List<SaintsDragonVariantConfigLoader.DragonVariantConfig.WeightedVariant> variants, DragonEntity dragon) {
+        int totalWeight = 0;
+        
+        for (var variant : variants) {
+            totalWeight += variant.weight();
+        }
+        if (totalWeight <= 0) return DEFAULT_DERG;
+        
+        int chosen = dragon.getRandom().nextInt(totalWeight);
+        for (var variant : variants) {
+            chosen -= variant.weight();
+            if (chosen < 0) return variant.variantId();
+        }
+        
+        return DEFAULT_DERG;
     }
     
     private static int countNearbyPlayers(LivingEntity boss, double radius) {

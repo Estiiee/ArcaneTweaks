@@ -4,7 +4,7 @@ import com.estie.arcanecontent.init.ArcaneSounds;
 import com.gametechbc.traveloptics.network.ImpactFramePacket;
 import com.gametechbc.traveloptics.util.TravelopticsImpactFramePresets;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.sounds.SoundEvent;
 
 import java.awt.*;

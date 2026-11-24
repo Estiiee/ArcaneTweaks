@@ -2,7 +2,7 @@ package com.estie.arcanetweaks.handlers;
 
 import com.estie.arcanecontent.common.capability.ArcaneCapabilities;
 import com.estie.arcanetweaks.ArcaneTweaks;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;

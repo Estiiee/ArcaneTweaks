@@ -1,7 +1,7 @@
 package com.estie.arcanetweaks.handlers;
 
 import com.estie.arcanetweaks.ArcaneTweaks;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.mobs.MobStats;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;

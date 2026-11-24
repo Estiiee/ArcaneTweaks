@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.util;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;

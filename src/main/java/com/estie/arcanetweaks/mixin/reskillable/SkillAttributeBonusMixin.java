@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.reskillable;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.bandit.reskillable.common.commands.skills.SkillAttributeBonus;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;

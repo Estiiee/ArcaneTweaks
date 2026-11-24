@@ -1,6 +1,7 @@
-package com.estie.arcanetweaks;
+package com.estie.arcanetweaks.config;
 
 import com.Polarice3.Goety.utils.MathHelper;
+import com.estie.arcanetweaks.ArcaneTweaks;
 import com.estie.arcanetweaks.mobs.MobStats;
 import net.bandit.reskillable.common.commands.skills.SkillAttributeBonus;
 import net.minecraft.core.registries.Registries;

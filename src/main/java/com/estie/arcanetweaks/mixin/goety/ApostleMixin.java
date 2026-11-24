@@ -1,7 +1,7 @@
 package com.estie.arcanetweaks.mixin.goety;
 
 import com.Polarice3.Goety.common.entities.boss.Apostle;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

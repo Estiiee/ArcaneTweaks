@@ -13,6 +13,9 @@ import com.estie.arcanetweaks.compat.goety.ritualtype.AdeptNetherCustomRitualTyp
 import com.estie.arcanetweaks.compat.goety.ritualtype.EndCustomRitualType;
 import com.estie.arcanetweaks.compat.goety.ritualtype.ExpertNetherCustomRitualType;
 import com.estie.arcanetweaks.compat.traveloptics.CustomImpactFramePresets;
+import com.estie.arcanetweaks.config.Config;
+import com.estie.arcanetweaks.config.SaintsDragonVariantConfigLoader;
+import com.estie.arcanetweaks.config.UndergroundBiomeConfigLoader;
 import com.estie.arcanetweaks.handlers.PacketHandler;
 import com.estie.arcanetweaks.handlers.ResistanceHandler;
 import com.estie.arcanetweaks.handlers.ResourceReloadHandler;
@@ -66,6 +69,7 @@ public class ArcaneTweaks {
             BossBehaviorRegistry.init();
             BiomeConfigLoader.init();
             UndergroundBiomeConfigLoader.init();
+            SaintsDragonVariantConfigLoader.init();
             BiomeFogConfigLoader.init();
             PacketHandler.register();
             ResistanceHandler.init();

@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.interfaces.TickSpeedAccessor;
 import com.estie.arcanetweaks.mobs.MobStats;
 import net.minecraft.server.level.ServerLevel;

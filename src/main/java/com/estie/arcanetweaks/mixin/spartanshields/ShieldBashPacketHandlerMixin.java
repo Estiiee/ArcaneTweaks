@@ -1,7 +1,7 @@
 package com.estie.arcanetweaks.mixin.spartanshields;
 
 import com.estie.arcanecontent.init.ArcaneAttributes;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.oblivioussp.spartanshields.network.ShieldBashPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;

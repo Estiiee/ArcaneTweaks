@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.handlers.HardcoreHandler;
 import com.estie.arcanetweaks.util.SpecialDeathMessages;
 import net.minecraft.client.Minecraft;

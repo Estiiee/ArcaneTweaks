@@ -5,7 +5,7 @@ import com.estie.arcanecontent.common.capability.parry.ParryData;
 import com.estie.arcanecontent.init.ArcaneSounds;
 import com.estie.arcanecontent.init.ArcaneTags;
 import com.estie.arcanetweaks.ArcaneTweaks;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.packet.UseParcoolStaminaServerPacket;
 import com.oblivioussp.spartanweaponry.api.ModToolActions;
 import net.minecraft.server.level.ServerPlayer;

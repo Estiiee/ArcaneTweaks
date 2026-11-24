@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.compat.traveloptics;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 
 public class CustomImpactFramePresets {
     public static int[] GOLD_SHADOWS = new int[]{0x0A0200, 0x1E1B01, 0x3D3B01};

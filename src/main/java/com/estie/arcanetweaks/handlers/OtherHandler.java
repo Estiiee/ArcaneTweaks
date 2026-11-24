@@ -5,7 +5,7 @@ import com.estie.arcanecontent.world.district.DistrictBiomeSource;
 import com.gametechbc.traveloptics.entity.mobs.nightwarden_boss.NightwardenBossEntity;
 import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignis_Entity;
 import com.estie.arcanetweaks.ArcaneTweaks;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.mixin.vanilla.ChunkGeneratorAccessor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.ordana.spelunkery.reg.ModFluids;

@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.util;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import com.majruszsdifficulty.gamestage.GameStage;
 import net.minecraft.world.entity.player.Player;
 

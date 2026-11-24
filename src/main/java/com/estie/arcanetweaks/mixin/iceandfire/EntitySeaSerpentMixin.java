@@ -1,7 +1,7 @@
 package com.estie.arcanetweaks.mixin.iceandfire;
 
 import com.github.alexthe666.iceandfire.entity.EntitySeaSerpent;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

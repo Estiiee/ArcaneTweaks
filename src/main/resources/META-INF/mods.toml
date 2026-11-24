@@ -218,3 +218,10 @@ mandatory=false
 versionRange="[3.0.4c,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="saintsdragons"
+mandatory=false
+versionRange="[0.9.88,)"
+ordering="AFTER"
+side="BOTH"

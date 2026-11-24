@@ -8,7 +8,7 @@ import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.NuclearExplosionEntity;
 import com.github.alexthe666.iceandfire.entity.EntityDragonBase;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.miauczel.legendary_monsters.Particle.custom.MovingTrailParticle;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;

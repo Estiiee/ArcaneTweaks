@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.emi;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.registry.EmiRecipes;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;

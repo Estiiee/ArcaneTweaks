@@ -1,8 +1,9 @@
-package com.estie.arcanetweaks;
+package com.estie.arcanetweaks.config;
 
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.core.file.FileConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
+import com.estie.arcanetweaks.ArcaneTweaks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

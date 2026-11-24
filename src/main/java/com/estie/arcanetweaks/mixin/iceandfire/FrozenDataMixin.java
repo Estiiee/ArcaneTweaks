@@ -1,7 +1,7 @@
 package com.estie.arcanetweaks.mixin.iceandfire;
 
 import com.github.alexthe666.iceandfire.entity.props.FrozenData;
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;

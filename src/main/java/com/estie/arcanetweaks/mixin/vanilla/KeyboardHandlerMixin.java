@@ -1,6 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
-import com.estie.arcanetweaks.Config;
+import com.estie.arcanetweaks.config.Config;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraftforge.api.distmarker.Dist;
