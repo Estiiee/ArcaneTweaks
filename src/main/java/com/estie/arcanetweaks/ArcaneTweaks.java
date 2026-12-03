@@ -10,6 +10,7 @@ import com.estie.arcanetweaks.command.ArcaneClientCommands;
 import com.estie.arcanetweaks.compat.alexscaves.BiomeConfigLoader;
 import com.estie.arcanetweaks.compat.darkerdepths.BiomeFogConfigLoader;
 import com.estie.arcanetweaks.compat.goety.ritualtype.AdeptNetherCustomRitualType;
+import com.estie.arcanetweaks.compat.goety.ritualtype.DivineCommunionRitualType;
 import com.estie.arcanetweaks.compat.goety.ritualtype.EndCustomRitualType;
 import com.estie.arcanetweaks.compat.goety.ritualtype.ExpertNetherCustomRitualType;
 import com.estie.arcanetweaks.compat.traveloptics.CustomImpactFramePresets;
@@ -66,6 +67,7 @@ public class ArcaneTweaks {
             RitualType.addRitualType("end", new EndCustomRitualType());
             RitualType.addRitualType("adept_nether", new AdeptNetherCustomRitualType());
             RitualType.addRitualType("expert_nether", new ExpertNetherCustomRitualType());
+            RitualType.addRitualType("divine_communion", new DivineCommunionRitualType());
             BossBehaviorRegistry.init();
             BiomeConfigLoader.init();
             UndergroundBiomeConfigLoader.init();

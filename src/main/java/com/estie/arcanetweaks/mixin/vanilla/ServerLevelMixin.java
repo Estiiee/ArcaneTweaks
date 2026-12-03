@@ -1,5 +1,6 @@
 package com.estie.arcanetweaks.mixin.vanilla;
 
+import cn.leolezury.eternalstarlight.common.data.ESDimensions;
 import com.estie.arcanetweaks.config.Config;
 import com.estie.arcanetweaks.interfaces.TickSpeedAccessor;
 import com.estie.arcanetweaks.mobs.MobStats;
@@ -53,5 +54,10 @@ public abstract class ServerLevelMixin {
             this.tickPassenger(entity, passenger);
         }
         ci.cancel();
+    }
+    
+    @Inject(method = "advanceWeatherCycle", at = @At("HEAD"), cancellable = true)
+    private void skipForStarlight(CallbackInfo ci) {
+        if (((ServerLevel) (Object) this).dimension().equals(ESDimensions.STARLIGHT_KEY)) ci.cancel();
     }
 }

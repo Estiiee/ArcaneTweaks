@@ -54,10 +54,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Mod.EventBusSubscriber(modid = ArcaneTweaks.MODID)
 public class MobHandler {
@@ -281,29 +278,22 @@ public class MobHandler {
         if (event.loadedFromDisk()) return;
         if (!(event.getEntity() instanceof DragonEntity dragon)) return;
         
-        Level level = dragon.level();
-        Holder<Biome> biome = level.getBiome(dragon.blockPosition());
+        Holder<Biome> biome = dragon.level().getBiome(dragon.blockPosition());
         
-        SaintsDragonVariantConfigLoader.DragonVariantConfig entry = SaintsDragonVariantConfigLoader.getConfig().get(ForgeRegistries.ENTITY_TYPES.getKey(dragon.getType()));
-        if (entry == null || entry.candidates().isEmpty()) {
+        List<SaintsDragonVariantConfigLoader.DragonVariantConfig> entries =
+                SaintsDragonVariantConfigLoader.getConfig().get(ForgeRegistries.ENTITY_TYPES.getKey(dragon.getType()));
+        
+        if (entries == null) {
             dragon.setTextureVariantId(DEFAULT_DERG);
             return;
         }
         
-        if (entry.isTag()) {
-            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, entry.biomeId());
-            if (biome.is(biomeTag)) {
-                dragon.setTextureVariantId(getDragonVariant(entry.candidates(), dragon));
-                return;
-            }
+        List<SaintsDragonVariantConfigLoader.DragonVariantConfig.WeightedVariant> pool = new ArrayList<>();
+        for (var entry : entries) {
+            if (entry.matches(biome)) pool.addAll(entry.candidates());
         }
         
-        else if (biome.is(entry.biomeId())) {
-            dragon.setTextureVariantId(getDragonVariant(entry.candidates(), dragon));
-            return;
-        }
-        
-        dragon.setTextureVariantId(DEFAULT_DERG);
+        dragon.setTextureVariantId(pool.isEmpty() ? DEFAULT_DERG : getDragonVariant(pool, dragon));
     }
     
     private static ResourceLocation getDragonVariant(List<SaintsDragonVariantConfigLoader.DragonVariantConfig.WeightedVariant> variants, DragonEntity dragon) {

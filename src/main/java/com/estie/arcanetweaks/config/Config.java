@@ -105,6 +105,10 @@ public final class Config {
     private static final ForgeConfigSpec.IntValue GAMESTAGE_SKILL_CAP_EXPERT;
     private static final ForgeConfigSpec.IntValue GAMESTAGE_SKILL_CAP_MASTER;
     private static final ForgeConfigSpec.IntValue DEATHS_FOR_BOSS_FULL_HEAL;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_THUNDER_MIN_DURATION;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_THUNDER_MAX_DURATION;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_THUNDER_MIN_INTERVAL;
+    private static final ForgeConfigSpec.IntValue STARLIGHT_THUNDER_MAX_INTERVAL;
    
     static {
         BUILDER.push("Mobs");
@@ -453,6 +457,15 @@ public final class Config {
         
         BUILDER.pop();
         
+        BUILDER.push("Starlight");
+        
+        STARLIGHT_THUNDER_MIN_DURATION = BUILDER.comment("Minimum duration (in ticks) of thunderstorms in the Starlight dimension").defineInRange("starlightThunderMinDuration", 3600, 0, Integer.MAX_VALUE);
+        STARLIGHT_THUNDER_MAX_DURATION = BUILDER.comment("Maximum duration (in ticks) of thunderstorms in the Starlight dimension").defineInRange("starlightThunderMaxDuration", 15600, 0, Integer.MAX_VALUE);
+        STARLIGHT_THUNDER_MIN_INTERVAL = BUILDER.comment("Minimum interval (in ticks) between thunderstorms in the Starlight dimension").defineInRange("starlightThunderMinInterval", 24000, 0, Integer.MAX_VALUE);
+        STARLIGHT_THUNDER_MAX_INTERVAL = BUILDER.comment("Maximum interval (in ticks) between thunderstorms in the Starlight dimension").defineInRange("starlightThunderMaxInterval", 36000, 0, Integer.MAX_VALUE);
+        
+        BUILDER.pop();
+        
         BUILDER.push("Misc");
         
         DEATH_MESSAGES = BUILDER
@@ -577,6 +590,10 @@ public final class Config {
     public static int gamestageSkillCapExpert;
     public static int gamestageSkillCapMaster;
     public static int deathsForBossFullHeal;
+    public static int starlightThunderMinDuration;
+    public static int starlightThunderMaxDuration;
+    public static int starlightThunderMinInterval;
+    public static int starlightThunderMaxInterval;
    
     public static int[] experimentalImpactTones;
     public static int[] experimentalImpactShadows;
@@ -652,6 +669,10 @@ public final class Config {
         experimentalImpactShadows = parseImpactColors(EXPERIMENTAL_IMPACT_SHADOWS.get(), DEFAULT_SHADOWS);
         experimentalImpactTones = parseImpactColors(EXPERIMENTAL_IMPACT_TONES.get(), DEFAULT_TONES);
         noGravityBlocks = NO_GRAVITY_BLOCKS.get().stream().map(ResourceLocation::tryParse).filter(Objects::nonNull).collect(Collectors.toCollection(HashSet::new));
+        starlightThunderMinDuration = STARLIGHT_THUNDER_MIN_DURATION.get();
+        starlightThunderMaxDuration = STARLIGHT_THUNDER_MAX_DURATION.get();
+        starlightThunderMinInterval = STARLIGHT_THUNDER_MIN_INTERVAL.get();
+        starlightThunderMaxInterval = STARLIGHT_THUNDER_MAX_INTERVAL.get();
     }
     
     // =========================================================
